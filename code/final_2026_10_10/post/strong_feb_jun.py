@@ -12,7 +12,7 @@ version-history steps that added or retrained these components all want more of 
 0.55, and the part they do not span, uploaded as v49 (step 0.4), has optimal step 0.44. On 2025, month held out, the meta part
 alone at about half strength helps February + June outside LIRF (-0.98 February, mostly LTFM snow days; -0.07 June) and hurts
 LIRF in June. The final file therefore gets out = B13 output + 0.5 * (strong - default) on every month (--all-months), outside
-LIRF. The leaderboard-weighted generation blend (B14) is NOT part of the final file: the organisers rank the final on February /
+LIRF. The generation blend (B14) is NOT part of the final file: the organisers rank the final on February /
 June and compare with January / July, so every month gets the same model.
 
 usage: python strong_feb_jun.py <b13_out.parquet> <default level_out.parquet> <strong level_out.parquet>

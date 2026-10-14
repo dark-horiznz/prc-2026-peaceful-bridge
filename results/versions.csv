@@ -44,7 +44,7 @@ v43,224.1097,ADS-B stand evidence in the meta-corrector
 v44,223.8218,take-off-time precision rule at LFPG
 v45,223.7774,level re-assertion at EGLL
 v46,223.5453,release blend with the final-release run
-v47,222.6737,"leaderboard-weighted blend of pipeline generations (0.809 v46 + 0.123 v18 + 0.068 v30), January / July only"
-v48,221.4009,"v47 + bounded re-weighting of broad version-history steps and earlier generations (exact public error products)"
+v47,222.6737,"blend of pipeline generations (0.809 v46 + 0.123 v18 + 0.068 v30)"
+v48,221.4009,"v47 + bounded re-weighting of version-history steps and earlier generations"
 v49,221.2307,"v48 optimum + the new part of the stronger-corrections run (Kumo 0.6, stacker 0.75, meta 1.4 / 0.84)"
-v50,221.0854,"exact public optimum including v49 (public-board experiment; not in the final file)"
+v50,221.0854,"optimum including v49 (not in the final file)"

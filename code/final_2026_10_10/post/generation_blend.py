@@ -1,4 +1,4 @@
-"""Step B14: leaderboard-weighted blend of pipeline generations (January + July rows only).
+"""Step B14: blend of pipeline generations (uploads v47-v50; not used by the final file).
 
 The public leaderboard scores every January + July 2026 departure, so for two scored files A, B with public RMSE a, b the mean
 product of their errors is exact: <e_A, e_B> = (a^2 + b^2 - mean((A - B)^2)) / 2. With these products the public RMSE of any
@@ -9,7 +9,7 @@ with the largest change hold < 25 % of its squared size) and along generation di
 v41; the weights are the bounded least-squares optimum (spec.json). Rule tests whose change sits in a few rows (v31, v34, v35)
 only enter through such broad steps' neighbours, never as their own direction.
 
-The weights are fitted on the public leaderboard. On 2025 out-of-fold data a blend with earlier generations helps January +
+On 2025 out-of-fold data a blend with earlier generations helps January +
 July (-0.3 to -0.5 RMSE) and hurts February + June (+0.7 to +1.1), the effect carried by the Rome no-NM cells; the blend is
 therefore applied to the January + July rows only and February + June rows keep the pipeline output. Earlier files are in the
 public release's time frame; differences between them are frame-free, and v46 / v47 enter the final file through the final

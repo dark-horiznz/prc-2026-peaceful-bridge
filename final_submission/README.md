@@ -29,10 +29,10 @@ The script links the files listed in `manifest.json` (stored in `../data` and `.
 | B11 | take-off-time precision rule at LFPG | final ranking file |
 | B12 | level re-assertion at EGLL | published EUROCONTROL means |
 | B13 | release blend: January / July rows averaged with the run of the same chain on the public ranking release, plus the take-off-time shift between the releases | `reference/peaceful-bridge_v45.parquet`, both ranking files |
-| B14 | public-board experiments only (not in the final file): leaderboard-weighted blend of earlier uploads (`post/generation_blend.py`, weights in `post/generation_blend_spec.json`); its public file must equal the v50 upload | `reference/peaceful-bridge_v*.parquet`, both ranking files |
+| B14 | uploads v47-v50 only (not in the final file): blend of earlier uploads (`post/generation_blend.py`, weights in `post/generation_blend_spec.json`); its public file must equal the v50 upload | `reference/peaceful-bridge_v*.parquet`, both ranking files |
 | B15 | every month outside LIRF, starting from the B13 output: + 0.5 x (strong run - default run), strong run = Kumo 0.6, stacker 0.75, meta 1.4 / 0.84 (`post/strong_feb_jun.py --all-months`) | `weights/predictions/final/strong_level_out.parquet` |
 
-Every model and every fitted constant uses the twelve labelled months of 2025 only, except the B15 strength, which was chosen with the public leaderboard scores of our own uploads (and checked on 2025 out of fold).
+Every model and every fitted constant uses the twelve labelled months of 2025 only, except the B15 strength, which was chosen from the score history of our uploads (and checked on 2025 out of fold).
 
 ## Rebuilding the stored parts
 

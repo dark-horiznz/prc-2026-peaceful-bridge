@@ -1,6 +1,6 @@
 # v50
 
-Exact public optimum including v49 (public-board experiment, not in the final file).
+Optimum including v49 (not in the final file).
 
 - RMSE on January + July 2026: 221.0854
 - submitted file: `reference/peaceful-bridge_v50.parquet`

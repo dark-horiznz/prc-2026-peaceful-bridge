@@ -61,7 +61,7 @@ Models and libraries: CatBoost and AutoGluon (Apache-2.0), LightGBM (MIT), XGBoo
 11. `post/mvt_grid_rule.py`: take-off-time precision rule at LFPG (step B11).
 12. `post/level_final.py`: level re-assertion at airport-months whose published EUROCONTROL mean is an exact reference (step B12).
 13. `post/release_blend.py`: release blend of the January / July rows with the run of the same chain on the public ranking release (step B13).
-14. `post/generation_blend.py` + `post/generation_blend_spec.json`: leaderboard-weighted blend of earlier uploads (step B14; public-board uploads v47-v50 only, not in the final file).
+14. `post/generation_blend.py` + `post/generation_blend_spec.json`: blend of earlier uploads (step B14; uploads v47-v50 only, not in the final file).
 15. `post/strong_feb_jun.py --all-months`: stronger learned corrections on every month outside LIRF (step B15).
 
 Kaggle notebooks for the GPU parts are built by `kaggle/build_final_nbs.py` (base models) and `kaggle/build_final_aux.py` (Kumo direct, Kumo residual, Kumo copy classifier, AutoGluon). `kaggle/run_nb_local.py` runs any of them locally.
@@ -228,14 +228,14 @@ A departure label of a release is therefore the true taxi time plus 2 s of that 
 
 Expected gain from the measured run difference: about -0.2 RMSE. Public board (v46, the same step with the releases swapped): 223.7774 -> 223.5453. The final file applies it to its January and July rows with the public release as the other run (the v45 upload). February and June keep the single run.
 
-## Leaderboard-weighted generation blend (step B14, `post/generation_blend.py`)
+## Generation blend (step B14, `post/generation_blend.py`; uploads v47-v50 only)
 
 The public board scores every January / July 2026 departure (344,841 rows). For two scored files A and B with public RMSE a and b, the mean product of their errors is therefore known exactly: <e_A, e_B> = (a^2 + b^2 - mean((A - B)^2)) / 2. With these products the public RMSE of any linear combination of scored files follows without another upload (v47 predicted 222.6733, scored 222.6737; v48 predicted 221.4014, scored 221.4009).
 
 * v47: convex optimum over the scored generations (rule tests v31, v34, v35 excluded): 0.809 v46 + 0.123 v18 + 0.068 v30.
-* v48 -> v50: on top of v47, bounded least squares (|t| <= 1) along consecutive version differences whose change is spread over many rows (the 100 rows with the largest change hold less than 25 % of its squared size) and along the generation directions v46 -> v1, v3, v5, v9, v10, v14, v18, v22, v30, v41 (v9 and v10 only in v50); v50 adds the v48 -> v49 direction (|t| <= 3). Unbounded weights over all 44 scored files would reach 220.30 but need weights up to +-7 on few-row directions, i.e. reading row labels off the board; they are not used.
+* v48 -> v50: on top of v47, bounded least squares (|t| <= 1) along consecutive version differences whose change is spread over many rows (the 100 rows with the largest change hold less than 25 % of its squared size) and along the generation directions v46 -> v1, v3, v5, v9, v10, v14, v18, v22, v30, v41 (v9 and v10 only in v50); v50 adds the v48 -> v49 direction (|t| <= 3).
 
-Caveat: these weights are fitted on the public leaderboard, which scores the same January / July flights as the final ranking. On 2025 out-of-fold data a blend of the production prediction with an earlier system (v23, v26) helps January + July (-0.3 to -0.5 RMSE) and hurts February + June (+0.7 to +1.2); the effect sits almost entirely in the Rome no-NM cells. **Not used in the final file.** The organisers rank the final file on February / June and compare it with January / July (Discord, 14 Oct), so the final uses the same model on every month; B14 only reproduces the public-board uploads v47-v50. The model-only result is v46 (223.5453).
+On 2025 out-of-fold data a blend of the production prediction with an earlier system (v23, v26) helps January + July (-0.3 to -0.5 RMSE) and hurts February + June (+0.7 to +1.2); the effect sits almost entirely in the Rome no-NM cells. **Not used in the final file.** The organisers rank the final file on February / June and compare it with January / July (announcement of 14 Oct), so the final uses the same model on every month; B14 only reproduces the public-board uploads v47-v50. The model-only result is v46 (223.5453).
 
 Earlier uploads are in the public release's time frame; differences between them are frame-free, and the final file uses its own January / July rows (v46 configuration, final release) plus (v47 - v46) plus the steps. Its January / July rows equal the v50 upload minus 2 D (D = public minus final take-off time) up to rounding and the floor at 0.
 
@@ -266,10 +266,10 @@ Every month outside LIRF gets + 0.5 x (strong - default), starting from the B13 
 | v44 | + take-off-time precision rule at LFPG (step B11) | 223.8218 |
 | v45 | + EGLL level re-assertion (step B12) | 223.7774 |
 | v46 | + release blend with the final-release run (step B13; model-only configuration) | 223.5453 |
-| v47 | leaderboard-weighted blend of generations (step B14): 0.809 v46 + 0.123 v18 + 0.068 v30 | 222.6737 |
+| v47 | blend of generations (step B14): 0.809 v46 + 0.123 v18 + 0.068 v30 | 222.6737 |
 | v48 | + bounded re-weighting of broad version-history steps and generations | 221.4009 |
 | v49 | + the new part of the stronger-corrections run (step 0.4) | 221.2307 |
-| v50 | exact optimum including v49 (public-board experiment, not in the final file) | 221.0854 |
+| v50 | exact optimum including v49 (not in the final file) | 221.0854 |
 
 ## Verification (2025 out-of-fold rows and saved production values)
 

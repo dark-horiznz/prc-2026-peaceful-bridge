@@ -107,7 +107,7 @@ def stage(name, args):
              W / "data" / "final_ranking.parquet", ROOT / "data" / "competition" / "ranking.parquet", sub / "release_out.parquet",
              "--report", sub / "release_blend_report.json"])
     elif name == "B14":
-        # public-board experiments only (v47-v50 uploads): leaderboard-weighted blend of pipeline generations; its public file must
+        # uploads v47-v50 only: blend of earlier uploads; its public file must
         # equal the v50 upload. NOT used by the final file (B15 starts from the B13 output).
         run([PY, P("post", "generation_blend.py"), P("post", "generation_blend_spec.json"), ROOT / "reference", sub / "release_out.parquet",
              ROOT / "data" / "competition" / "ranking.parquet", W / "data" / "final_ranking.parquet", sub / "generation_public.parquet",

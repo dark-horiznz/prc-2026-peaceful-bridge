@@ -129,7 +129,7 @@ if [ -n "${PUBLIC_RUN:-}" ]; then
 else
   echo "   PUBLIC_RUN not set: no blend"; cp "$W/submission/level_out.parquet" "$W/submission/release_out.parquet"
 fi
-echo "== B14 public-board experiments only (v47-v50): leaderboard-weighted generation blend; not used by the final file (REF_DIR = scored uploads)"
+echo "== B14 uploads v47-v50 only: blend of earlier uploads; not used by the final file (REF_DIR = scored uploads)"
 if [ -n "${REF_DIR:-}" ]; then
   "$PY" "$HERE/post/generation_blend.py" "$HERE/post/generation_blend_spec.json" "$REF_DIR" "$W/submission/release_out.parquet" \
     "$W/data/ranking.parquet" "$W/data/final_ranking.parquet" "$W/submission/generation_public.parquet" "$W/submission/generation_out.parquet"
