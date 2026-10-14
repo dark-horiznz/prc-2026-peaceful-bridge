@@ -1,0 +1,8 @@
+{
+  "rows": 187603,
+  "columns": 122,
+  "departure_label_columns_used": false,
+  "arrival_rows": 187343,
+  "tail_match_n": 8373,
+  "tail_match_same_stand": 0.8652812611967037
+}

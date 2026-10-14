@@ -1,0 +1,7 @@
+{
+  "rows": 187603,
+  "outbound_arr_matches": 33142,
+  "outbound_arr_match_rate": 0.17666028794848695,
+  "includes_future_arrivals": true,
+  "departure_labels_used": false
+}

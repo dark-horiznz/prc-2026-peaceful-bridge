@@ -1,0 +1,28 @@
+{
+  "status": "complete",
+  "completed_utc": "2026-10-06T15:15:12.419184+00:00",
+  "elapsed_minutes": 46.77365306666666,
+  "feature_families": 11,
+  "ablations": 3,
+  "fold_model_fits": 90,
+  "feature_table_rows": 2429888,
+  "qualifying_sets": [],
+  "validation_checks": 3285,
+  "validation_peak_RSS_GB": 6.73931264,
+  "versions": {
+    "python": "3.14.6",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "pyarrow": "25.0.1",
+    "lightgbm": "4.7.0"
+  },
+  "model_threads": 4,
+  "build_and_validation_threads": 2,
+  "script_sha256": {
+    "make_variants.py": "e6b0983da05ef3696c780bcd85885dda3c91082b39d45a925df14228e60d0c21",
+    "audit_existing_context.py": "5566af97841f3168f254c32bac183ccfcf55cbdfbb01a93e56dee290a5e75c29",
+    "build_features.py": "d77f0f7541ab137aca43db39549bda2ea1f3125e35b0f05d7aef6d05c99df371",
+    "validate_results.py": "d975ec7a79aa4e58c1e90d7c803b954d29acc84c21f376e3fae8bb6d568d0a7d",
+    "evaluate.py": "b74987d5a0f72606523d6ea85e414d5ed2bb362ef8ac9e61715574ac27045d72"
+  }
+}

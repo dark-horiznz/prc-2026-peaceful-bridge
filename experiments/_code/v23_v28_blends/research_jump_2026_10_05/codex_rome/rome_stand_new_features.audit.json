@@ -1,0 +1,33 @@
+{
+  "model": "fallback_stand_only_sse",
+  "prefix": "compact",
+  "rows": 187603,
+  "train_rows": 160704,
+  "rank_rows": 26899,
+  "eligible_oof_rows": 160690,
+  "excluded_label_rows_also_given_oof_p": 14,
+  "gain_pct": 2.119215110480799,
+  "fold_wins": 6,
+  "features": [
+    "fallback_stand_arr_found",
+    "fallback_stand_arr_arr_copy",
+    "fallback_stand_arr_arr_block_sched",
+    "fallback_stand_arr_arr_taxi",
+    "fallback_stand_arr_arr_delay",
+    "fallback_stand_arr_arr_invalid",
+    "fallback_stand_arr_arr_nm_missing",
+    "fallback_stand_arr_arr_arvt_block",
+    "fallback_stand_arr_arr_block_second",
+    "fallback_stand_arr_match_abs_sec",
+    "fallback_stand_arr_block_to_sched",
+    "fallback_stand_arr_block_to_take",
+    "fallback_stand_arr_same_stand",
+    "fallback_stand_arr_same_aircraft_type",
+    "fallback_stand_arr_same_airline",
+    "fallback_stand_arr_sched_before_inblock",
+    "fallback_stand_arr_copy_x_negative_turn",
+    "fallback_stand_arr_copy_x_arr_delay"
+  ],
+  "includes_fixed_half_blend": false,
+  "2026_departure_labels_used": false
+}

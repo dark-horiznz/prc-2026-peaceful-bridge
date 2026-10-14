@@ -1,0 +1,5 @@
+{
+  "high_confidence_share": 0.16457630968999395,
+  "rule": "30<=taxi_left_st<=7200; unc_st<=60; n_pts>=5",
+  "provenance": "external ADS-B proxy, not departure label"
+}

@@ -1,0 +1,19 @@
+{
+ "id": "sorcererbi/prc-2026-valid-ag-fj",
+ "title": "prc-2026-valid-ag-fj",
+ "code_file": "prc-2026-valid-ag-fj.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "sorcererbi/prc-2026-datasets",
+  "sorcererbi/prc-metar-2025-2026",
+  "sorcererbi/prc-adsb-features-v2",
+  "sorcererbi/prc-opdi-features",
+  "sorcererbi/prc-context-features"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

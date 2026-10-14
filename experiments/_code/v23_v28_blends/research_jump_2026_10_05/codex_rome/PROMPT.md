@@ -1,0 +1,26 @@
+Research task (analysis only; do NOT submit anything, do NOT touch Kaggle, any leaderboard or network service, write only inside the current working directory).
+
+## Problem
+EUROCONTROL PRC Data Challenge 2026: predict departure taxi-out time = takeoff (MVT_TIME_UTC) - recorded off-block (BLOCK_TIME_UTC) for Jan+Jul 2026 departures; metric RMSE. At Rome Fiumicino (LIRF) ~17% of 2025 departure records are SCHEDULE COPIES: the recorded off-block equals the scheduled time +-6 s (uniform jitter), so the label = takeoff - SCHED regardless of the real pushback. For delayed flights a copy label is huge (delay + taxi), so the expected-value prediction p*(T-SCHED) + (1-p)*n (p = copy probability, n = normal taxi) carries a large error unless p is sharp. Rome is ~20% of our test MSE. I want any NEW label-free signal that predicts copy vs normal, especially for delayed flights (T - SCHED > 1200 s), where it matters.
+
+## Data (local, read-only)
+- `<scratch>`: all movements 2025 (split=='train') + Jan/Jul 2026 (split=='rank'). Columns: MVT_ID, FLIGHT_ID, FLIGHT, FLIGHT_RULE, ADEP, ADES, PHASE ('DEP'/'ARR'), MVT_TIME_UTC (takeoff/landing), BLOCK_TIME_UTC (off-block/in-block; NaT for 2026 departures), SCHED_TIME_UTC, AIRCRAFT_TYPE, RUNWAY, STAND, TAXITIME_SEC, NM fields LOBT_f, CALLSIGN_f, IOBT_f, EOBT_1_f, ARVT_1_f, AOBT_3_f, ARVT_3_f, MARKET_SEGMENT_f, FLIGHT_TYPE_f, AIRCRAFT_OPERATOR_f (hashed), WK_TBL_CAT_f, ADES_FILED_f, AIRCRAFT_TYPE_f. Naive UTC datetimes. Arrival rows (PHASE=='ARR') of 2026 DO have BLOCK_TIME_UTC (in-block) and can be used as features.
+- ADS-B evidence per departure (adsb.lol, both years): `<scratch>` keyed by MVT_ID (taxi_left_st = takeoff minus ADS-B stand exit; hex/reg = aircraft identity; prev_inblock etc.). LIRF coverage 2025: May-Dec only; 2026: Jan 76%, Jul ~0%.
+- Existing 12-month out-of-fold Rome copy model predictions: `<project_root>/research_gap_2026_10_04/rome/exp13_oof.parquet` (MVT_ID, fold = month pair '(1, 7)'...'(6, 12)', g = T-SCHED, n = normal-taxi prediction, y = label, cp = copy flag, nm = NM record present, p_log = log-loss copy probability, p_sse = squared-error-trained probability). Its feature code: `<project_root>/research_gap_2026_10_04/rome/exp3_classifier.py` and `exp13_endtoend.py` (LightGBM on ~90 base features + flight/operator target encodings). Rows with labels >= 85,000 s (a separate '+1 day' class) are excluded.
+- Python: `<project_root>/.venv/bin/python` (pandas, numpy, lightgbm, sklearn). Use num_threads <= 4 (other jobs running), memory < 8 GB.
+
+## Already known / closed (do not redo)
+Copy share by local hour (80-90% at 0-2 h), airline prefix and destination country, the flight's NM-link rate and own copy history, NM missing (copy 48% vs 18%), LOBT window (NM present => |BLOCK-LOBT| <= 3606 s, so copy impossible if |SCHED-LOBT| > 3606), stand, AOBT/EOBT/IOBT/LOBT relations (no spikes), MVT_ID (= rank by SCHED, no info), same-aircraft inbound arrival copy (AUC +0.001), airport-wide arrival copy share in last hour, per-airline arrival copy rate same month/week/day (AUC +0.004, no SSE gain), day-level clustering (weak), ADS-B pushback time (cannot tell a recording copy). Current AUC of the copy classifier ~0.87-0.91.
+
+## Ideas to try (and your own)
+- Handler/ground-operations proxies: groups of airlines sharing copy behaviour month to month; stand clusters; terminal; aircraft registration (ADS-B reg/hex) copy history across days (same tail number => same handler?); turnaround of the same aircraft (tail) earlier that day at LIRF (was its previous departure a copy?) - careful: previous DEPARTURE labels are NOT available for 2026, only arrivals.
+- Interaction of copy with the arrival record of the SAME tail number earlier that day (ADS-B reg links inbound arrival -> outbound departure more reliably than stand/operator).
+- Takeoff time vs schedule pattern: copies may correlate with flights whose takeoff is before schedule, or with flights 'closed' late in the AODB (e.g. departures after midnight local whose schedule was the previous day).
+- Anything in ARR rows at LIRF (2026 available) that tracks the departure copy process (e.g. same flight number pairs, same handler blocks of stands).
+Evaluate with the 6 month-pair folds (train on 10 months, test on the held-out pair), comparing to exp13's p_log/p_sse on the SAME rows: report AUC and, most importantly, the squared error of p*g + (1-p)*n with the exp13 n, on all LIRF rows and on delayed rows (g > 1200). A feature that only improves AUC slightly is not useful; we need SSE gains, consistently across folds. Report null results honestly.
+
+## Output
+REPORT.md + scripts in the current directory; if a feature set reduces SSE consistently (>=4 of 6 folds, >2% total), save a parquet with MVT_ID + the new features for 2025 and 2026 LIRF departures, plus out-of-fold probabilities for 2025 and full-fit probabilities for the 2026 rows. Keep runtime under ~2 hours. Final message: top findings with numbers.
+
+
+Note: a previous agent started this task in this folder (build_rome_features.py, evaluate_rome_features.py, rome_candidate_raw_features.parquet, codex_run_gpt55_aborted.log). You may reuse or replace that work; verify anything you reuse.

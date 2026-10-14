@@ -1,0 +1,150 @@
+[
+ {
+  "dst": "code/research_goal220_2026_10_07/data/frozen_rank/taxi_out_additional_time_2025.csv",
+  "src": "data/derived/frozen/frozen_rank/taxi_out_additional_time_2025.csv"
+ },
+ {
+  "dst": "code/research_goal220_2026_10_07/data/frozen_rank/taxi_out_additional_time_2026.csv",
+  "src": "data/derived/frozen/frozen_rank/taxi_out_additional_time_2026.csv"
+ },
+ {
+  "dst": "code/research_goal220_2026_10_07/data/frozen_validation/F_heads.parquet",
+  "src": "data/derived/frozen/frozen_validation/F_heads.parquet"
+ },
+ {
+  "dst": "work/F_val_prestack.parquet",
+  "src": "weights/predictions/F_val_prestack.parquet"
+ },
+ {
+  "dst": "work/final/aux/ag_rank.parquet",
+  "src": "weights/predictions/final/aux/ag_rank.parquet"
+ },
+ {
+  "dst": "work/final/aux/kumo_copy_rank.parquet",
+  "src": "weights/predictions/final/aux/kumo_copy_rank.parquet"
+ },
+ {
+  "dst": "work/final/aux/kumo_direct_rank.parquet",
+  "src": "weights/predictions/final/aux/kumo_direct_rank.parquet"
+ },
+ {
+  "dst": "work/final/aux/kumo_resid_rank.parquet",
+  "src": "weights/predictions/final/aux/kumo_resid_rank.parquet"
+ },
+ {
+  "dst": "work/final/base_f/prc2026/outputs/rank_components.parquet",
+  "src": "weights/predictions/final/base_f/prc2026/outputs/rank_components.parquet"
+ },
+ {
+  "dst": "work/final/data/final_ranking.parquet",
+  "src": "data/competition/final_ranking.parquet"
+ },
+ {
+  "dst": "work/final/data/final_submitting.parquet",
+  "src": "data/competition/final_submitting.parquet"
+ },
+ {
+  "dst": "work/final/evidence/adsb_features.parquet",
+  "src": "data/derived/evidence/adsb_features.parquet"
+ },
+ {
+  "dst": "work/final/evidence/context_features.parquet",
+  "src": "data/derived/evidence/context_features.parquet"
+ },
+ {
+  "dst": "work/final/evidence/opdi_features.parquet",
+  "src": "data/derived/evidence/opdi_features.parquet"
+ },
+ {
+  "dst": "work/final/movements.parquet",
+  "src": "data/derived/movements.parquet"
+ },
+ {
+  "dst": "work/final/rome/rome_gated_final.parquet",
+  "src": "weights/predictions/final/rome/rome_gated_final.parquet"
+ },
+ {
+  "dst": "work/final/rome/rome_head_final.parquet",
+  "src": "weights/predictions/final/rome/rome_head_final.parquet"
+ },
+ {
+  "dst": "work/final/traj/seqsum_rank.parquet",
+  "src": "weights/predictions/final/traj/seqsum_rank.parquet"
+ },
+ {
+  "dst": "work/final/traj/seqsum_train.parquet",
+  "src": "weights/predictions/final/traj/seqsum_train.parquet"
+ },
+ {
+  "dst": "work/final/traj/traj_rank.parquet",
+  "src": "weights/predictions/final/traj/traj_rank.parquet"
+ },
+ {
+  "dst": "work/final/traj/traj_rank_s1.parquet",
+  "src": "weights/predictions/final/traj/traj_rank_s1.parquet"
+ },
+ {
+  "dst": "work/final/traj/traj_rank_s2.parquet",
+  "src": "weights/predictions/final/traj/traj_rank_s2.parquet"
+ },
+ {
+  "dst": "work/kout/prc-2026-taxi-out-v26a/prc2026/outputs/oof_fold_1_7.parquet",
+  "src": "weights/predictions/kout/prc-2026-taxi-out-v26a/prc2026/outputs/oof_fold_1_7.parquet"
+ },
+ {
+  "dst": "work/kout/prc-2026-taxi-out-v26a/prc2026/outputs/oof_fold_2_8.parquet",
+  "src": "weights/predictions/kout/prc-2026-taxi-out-v26a/prc2026/outputs/oof_fold_2_8.parquet"
+ },
+ {
+  "dst": "work/kout/prc-2026-taxi-out-v26b/prc2026/outputs/oof_fold_3_9.parquet",
+  "src": "weights/predictions/kout/prc-2026-taxi-out-v26b/prc2026/outputs/oof_fold_3_9.parquet"
+ },
+ {
+  "dst": "work/kout/prc-2026-taxi-out-v26b/prc2026/outputs/oof_fold_4_10.parquet",
+  "src": "weights/predictions/kout/prc-2026-taxi-out-v26b/prc2026/outputs/oof_fold_4_10.parquet"
+ },
+ {
+  "dst": "work/kout_sorc/prc-2026-taxi-out-v26c/prc2026/outputs/oof_fold_5_11.parquet",
+  "src": "weights/predictions/kout_sorc/prc-2026-taxi-out-v26c/prc2026/outputs/oof_fold_5_11.parquet"
+ },
+ {
+  "dst": "work/kout_sorc/prc-2026-taxi-out-v26c/prc2026/outputs/oof_fold_6_12.parquet",
+  "src": "weights/predictions/kout_sorc/prc-2026-taxi-out-v26c/prc2026/outputs/oof_fold_6_12.parquet"
+ },
+ {
+  "dst": "work/pru/all_pre_departure_delays_2025.csv",
+  "src": "data/external/eurocontrol/all_pre_departure_delays_2025.csv"
+ },
+ {
+  "dst": "work/pru/all_pre_departure_delays_2026.csv",
+  "src": "data/external/eurocontrol/all_pre_departure_delays_2026.csv"
+ },
+ {
+  "dst": "work/stack_jj/cv_oof.parquet",
+  "src": "weights/predictions/stack_jj/cv_oof.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_1-7_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_1-7_r1300k.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_2-6_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_2-6_r1300k.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_3-9_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_3-9_r1300k.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_4-10_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_4-10_r1300k.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_5-11_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_5-11_r1300k.parquet"
+ },
+ {
+  "dst": "work/traj_fold/cand_8-12_r1300k.parquet",
+  "src": "weights/predictions/traj_fold/cand_8-12_r1300k.parquet"
+ }
+]

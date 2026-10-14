@@ -1,0 +1,6 @@
+{
+  "interaction_epochs": 1,
+  "benchmark_seconds_per_step": 0.44336,
+  "budget_minutes": 125.0,
+  "epoch_selection_uses_validation": false
+}

@@ -1,0 +1,10 @@
+{
+  "notebook": "PRC_2026_Taxi_Out_Submission_v9.ipynb",
+  "sha256": "8cf977993329bcc51dbead78169ecd5b7410fb52bb40177ff5f351bf6eace12b",
+  "parent_public_rmse": 296.0774,
+  "previous_best_public_rmse": 295.8242,
+  "submission_filename": "peaceful-bridge_v9.parquet",
+  "validated_pooled_baseline_rmse": 281.25385,
+  "validated_pooled_candidate_rmse": 278.74626,
+  "full_training_executed": false
+}

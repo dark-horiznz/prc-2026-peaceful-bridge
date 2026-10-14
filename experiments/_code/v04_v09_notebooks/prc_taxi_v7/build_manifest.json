@@ -1,0 +1,9 @@
+{
+  "notebook": "PRC_2026_Taxi_Out_Submission_v7.ipynb",
+  "sha256": "3304ca078147df97627ca3d53b80f75da9b1594c1802586eec6a878ffccc7167",
+  "source_notebook": "<downloads>/PRC_2026_Taxi_Out_Submission_v6.ipynb",
+  "source_public_rmse": 296.0464,
+  "submission_filename": "peaceful-bridge_v7.parquet",
+  "validated_change": "remove harmful full-capacity specialists",
+  "extrapolated_change": "raise improving global cap to 4800 and average three final seeds"
+}

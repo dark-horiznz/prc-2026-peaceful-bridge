@@ -1,0 +1,27 @@
+{
+  "id": "kaggle-account-c/prc-2026-kumo2-b",
+  "id_no": 137271239,
+  "title": "prc-2026-kumo2-b",
+  "code_file": "prc-2026-kumo2-b.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "kaggle-account-c/prc-2026-datasets",
+    "kaggle-account-c/prc-adsb-features-v2",
+    "kaggle-account-c/prc-context-features",
+    "kaggle-account-c/prc-metar-2025-2026",
+    "kaggle-account-c/prc-opdi-features"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:2757e0c7d1e0a9cb43da657b97e223c321a98f5014bdf64f44f2f6b083ad2b2f",
+  "machine_shape": "NvidiaTeslaT4"
+}

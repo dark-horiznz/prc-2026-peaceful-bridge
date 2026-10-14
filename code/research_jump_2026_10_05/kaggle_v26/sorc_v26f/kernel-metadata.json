@@ -1,0 +1,20 @@
+{
+ "id": "sorcererbi/prc-2026-taxi-out-v26f",
+ "title": "prc-2026-taxi-out-v26f",
+ "code_file": "prc-2026-taxi-out-v26f.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "sorcererbi/prc-2026-datasets",
+  "sorcererbi/prc-metar-2025-2026",
+  "sorcererbi/prc-adsb-features-v2",
+  "sorcererbi/prc-opdi-features",
+  "sorcererbi/prc-context-features"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

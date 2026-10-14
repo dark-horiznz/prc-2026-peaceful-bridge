@@ -1,0 +1,2 @@
+Warning: Your Kaggle API key is readable by other users on this system! To fix this, you can run 'chmod 600 <kaggle_submitter_dir>/kaggle.json'
+kaggle-account-b/prc-adsb-extract-2026fj3 has status "KernelWorkerStatus.COMPLETE"

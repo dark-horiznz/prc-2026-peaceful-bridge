@@ -1,0 +1,35 @@
+{
+  "rows": 160690,
+  "delayed_rows": 98082,
+  "runtime_sec": 598.5478029251099,
+  "folds": [
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      12
+    ]
+  ],
+  "sets": null,
+  "outer_safe": true,
+  "fixed_exp13_n": true,
+  "threads": 4
+}

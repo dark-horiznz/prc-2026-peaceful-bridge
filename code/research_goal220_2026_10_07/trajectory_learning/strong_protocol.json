@@ -1,0 +1,60 @@
+{
+  "purpose": "Stronger fresh matched normal-head test after original fixed weak-control patch was rejected; original scores/protocol remain unchanged.",
+  "outer_pairs": [
+    [
+      1,
+      7
+    ],
+    [
+      4,
+      10
+    ]
+  ],
+  "fit_domain": "All usable ordinary noncopy flights from months outside entire outer pair. No maximum row sample for either LightGBM recipe.",
+  "inner_days": "Train days<26; validation days>=26. Inner candidate uses separate CNN trained only on days<26; existing epoch counts selected on inner days retained. No outer labels select any setting.",
+  "params": {
+    "n_estimators": 1500,
+    "learning_rate": 0.03,
+    "num_leaves": 63,
+    "min_child_samples": 100,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 5.0,
+    "objective": "regression",
+    "n_jobs": 2,
+    "max_bin": 255,
+    "random_state": 7102026
+  },
+  "parameter_provenance": "Existing production ADS-B stage1.py1500tree/63leaf/min100 budget, default255 bins. Matched context has all227 current features; candidate adds33 raw CNN features.",
+  "early_stopping_rounds": 100,
+  "inner_alpha_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "inner_alpha_rule": "Minimize inner ordinary MSE of freshcontrol+alpha*(freshcandidate-freshcontrol), using only fresh inner predictions and their inner labels. Neither saved OOF teacher nor outer labels enter selection.",
+  "outer_refit": "Refit control/candidate on all eligible training months for their own inner-selected best_iterations; candidate uses outer-only refit CNN features.",
+  "direct_head_integration": "For E and F separately, baseline component +0.2*inner_alpha*(1-p)*clip(candidate_normal-saved_normal_n,-900,+900). No freshcandidate-weakcontrol overlay. Final component prediction is max(prediction,0), matching production nonnegative validity.",
+  "confidence_gate": "Usable trace, componentp<=0.05, saved normaln<=3000, saved componentprediction<=3000, hard override false. Gate uses predictions/metadata only; no validation target.",
+  "all_row_score": "All outer rows retain baseline outside the prediction-only gate. All uncapped labels included. Ordinary/noncopy and per-airport score separately.",
+  "saved_component_sources": "Current val_ekras/val_fkras post_ags OOF; sourcep/n/override from exact E/F base paths in rootkumo retrieval integration helper.",
+  "advance": "Both outer pairs improve saved-component all-row MSE and ordinary noncopy MSE; candidate directly improves strong matched control and saved normal head on gated ordinary IDs. Productionrootintegrationrequired before any submission.",
+  "memory": "2CPU threads; release input mmap pages before native LightGBM construction;8GB hard guard, reportpeak.",
+  "interpretation": "Previously inspected saved OOF components. New models outer-month clean. No public result claim.",
+  "production_validity_amendment": {
+    "reason": "Root independent audit found negative patched component outputs; apply existing production nonnegative floor. This is a validity correction, not outer-label tuning.",
+    "unchanged": "All model fits, inner choices, update strengths, clips and prediction-only confidence gate remain fixed.",
+    "preserved_original": "strong_unfloored_v1/strong_protocol.json",
+    "created_utc": "2026-10-07T23:38:36.095963+00:00"
+  },
+  "validation_source_locations": {
+    "E_component": "<project_root>/research_goal220_2026_10_07/data/frozen_validation/E_component.parquet",
+    "F_component": "<project_root>/research_goal220_2026_10_07/data/frozen_validation/F_component.parquet",
+    "E_heads": "<project_root>/research_goal220_2026_10_07/data/frozen_validation/E_heads.parquet",
+    "F_heads": "<project_root>/research_goal220_2026_10_07/data/frozen_validation/F_heads.parquet"
+  },
+  "source_relocation_note": "Byte-identical durable input copies; source location changes only. Old paths/code and SHA256 verification preserved in source_locations_legacy/ and source_location_audit.json."
+}

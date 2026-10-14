@@ -1,0 +1,18 @@
+{
+  "rows": 2429888,
+  "source_timestamp_dtype": "datetime64[us]",
+  "nonzero_gap_comparisons": 2415304,
+  "gap_scale_median": 0.0010000000005228478,
+  "gap_scale_min": 0.0009999999310821295,
+  "gap_scale_max": 0.0010000001639127731,
+  "rw_window_equals_full_day_fraction": {
+    "5": 1.0,
+    "10": 1.0,
+    "15": 1.0,
+    "30": 1.0
+  },
+  "arrival_area_window_counts_identical_fraction": 1.0,
+  "sample_pm5_real_min": 1,
+  "sample_pm5_real_max": 6,
+  "interpretation": "Supplied prior context exports compress time by 1000. Window counts grouped within a day are full-day totals. This proves an export/cache issue; supplied F stays fixed, and corrected duplicates were not evaluated as new families. Multiplying gap features alone does not change split ordering of retrained tree models."
+}

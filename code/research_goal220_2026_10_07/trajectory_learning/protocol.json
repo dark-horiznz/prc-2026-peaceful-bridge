@@ -1,0 +1,93 @@
+{
+  "created_utc": "2026-10-07T18:34:06.001274+00:00",
+  "task": "Learn per-flight surface movement evidence from public ADSB.lol raw trajectories; exclude departure target from evidence construction.",
+  "outer_pairs": [
+    [
+      1,
+      7
+    ],
+    [
+      4,
+      10
+    ]
+  ],
+  "confirmation_pairs": [
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      12
+    ]
+  ],
+  "ordinary_train": "y <= 7200 and exclude Rome label equal to supplied scheduled-offblock or \u00b13600 copied clock within6 seconds; labels used only to define training domain.",
+  "inner_validation": "Days of month >=26 inside outer training months; select CNN epoch on inner MSE, refit from scratch on all outer training months for selected epoch count.",
+  "cnn": {
+    "seed": 7102026,
+    "maximum_train_rows": 400000,
+    "max_epochs": 8,
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "channels": [
+      16,
+      32
+    ],
+    "embedding_dim": 32,
+    "loss": "MSE on y/600",
+    "cpu_threads": 2,
+    "device": "exclusive local MPS allocated by root"
+  },
+  "fresh_lgbm": {
+    "maximum_train_rows": 600000,
+    "n_estimators": 500,
+    "learning_rate": 0.035,
+    "num_leaves": 31,
+    "max_depth": 7,
+    "min_child_samples": 300,
+    "reg_alpha": 2,
+    "reg_lambda": 50,
+    "max_bin": 63,
+    "colsample_bytree": 0.85,
+    "subsample": 0.9,
+    "subsample_freq": 1,
+    "n_jobs": 2,
+    "random_state": 7102026,
+    "objective": "regression"
+  },
+  "comparison": "Same fresh ordinary-target LightGBM training rows and current numeric/context features, candidate adds supervised CNN raw trajectory embedding and prediction. No saved teacher predictions or heldout labels enter fitting.",
+  "all_row_prediction": "On usable trajectory rows with saved component prediction <=3000 and airport other than LIRF, add fixed0.5*(fresh_candidate-fresh_control) to saved v28 component; remaining rows keep baseline. Gate uses no validation labels. Independent direct fresh-model covered-row scores include all airports.",
+  "candidate_clip": "CNN y prediction clipped[0,7200], LightGBM candidate/control difference clipped[-900,+900] before fixed0.5 patch.",
+  "source": "ADSB.lol contributors, public globe_history2025/2026 ODbL1.0 decoded locally by pre-existing parser.",
+  "trajectory_window_seconds": [
+    -7200,
+    0
+  ],
+  "time_grid": "12 bins of300 seconds then24 bins of75 seconds then60 bins of30 seconds,96 bins total.",
+  "point_channels": [
+    "observed_mask",
+    "groundspeed/40",
+    "north_m/10000",
+    "east_m/10000",
+    "sin(track)",
+    "cos(track)",
+    "ground_fraction",
+    "altitude/4000",
+    "log1p(count)/5",
+    "last_point_age/binwidth"
+  ],
+  "feature_construction": "Only prior public trace points and supplied movement times/airport/identity; no departure BLOCK/TAXITIME labels read. Do not interpolate across missing bins.",
+  "advance_rule": "All-row patched error lower than saved reference in both complete month-pair folds and pooled ordinary-noncopy MSE improvement>=0.3%; direct covered-row candidate must improve pooled MSE versus matched fresh control.",
+  "validation_limitation": "Saved component baseline is previously inspected OOF, not full public235.2385 production system. New feature learner and matched control are outer-month clean; fixed patch assessment is exploratory.",
+  "patch_confidence": "Prediction <=3000 and non-Rome, fixed before first fit; same domain as existing ordinary aggregate correction.",
+  "timestamp_note": "Creation timestamp corrected from filesystem birthtime; modeling parameters and original experiment scores unchanged."
+}

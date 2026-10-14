@@ -1,0 +1,10 @@
+data/competition/
+data/derived/
+data/external/
+weights/
+work/
+reference/*.parquet
+**/output/
+__pycache__/
+.DS_Store
+code/research_goal220_2026_10_07/data/

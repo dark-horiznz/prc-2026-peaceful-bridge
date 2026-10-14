@@ -1,0 +1,44 @@
+{
+  "rows": 160690,
+  "delayed_rows": 98082,
+  "runtime_sec": 385.48267579078674,
+  "folds": [
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      6,
+      12
+    ]
+  ],
+  "sets": [
+    "nm_id_order",
+    "destination_arrival",
+    "arrival_fallbacks",
+    "callsign_shape",
+    "dep_handler_peers",
+    "ads_takeoff_timing",
+    "clock_fallbacks",
+    "expanded_all"
+  ],
+  "outer_safe": true,
+  "fixed_exp13_n": true,
+  "threads": 4
+}

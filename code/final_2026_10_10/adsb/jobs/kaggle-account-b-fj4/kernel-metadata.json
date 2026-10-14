@@ -1,0 +1,14 @@
+{
+ "id": "kaggle-account-b/prc-adsb-extract-2026fj4",
+ "title": "prc-adsb-extract-2026fj4",
+ "code_file": "prc-adsb-extract-2026fj4.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

@@ -1,0 +1,323 @@
+== B3
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/run_post.py --oof-heads <repo_root>/code/research_goal220_
+[     0s] evidence rows: adsb 2755837 opdi 2589745 context 2755837
+[     1s] OOF rows 2,085,047; corrector-eligible 1,399,315 (agreement with saved flag 0.99985)
+[    33s] corrector fitted
+[    59s] stage 3 fitted
+[    60s] Rome stage 2 fitted on 160,562 LIRF rows from folds ['1-7', '2-8', '3-9', '4-10', '5-11', '6-12']
+[    75s] {"oof_eligible": 1399315, "oof_eligible_agree_with_saved": 0.9998460466358792, "rome_stage2_rows": 160562, "rome_stage2_folds": ["1-7", "2-8", "3-9", "4-10", "5-11", "6-12"], "rome_kumo_cover": 1.0, "rome_rank_rows": 52079, "rome_head_missing": 0, "rank_rows": 670790, "copy_removed": 25714, "corrected": 448015, "deep_window": 1, "stage3_rows": 244529, "head_gate": 3000.0, "head_gate_rows_lowered_blocked": 368, "kumo_direct_cover": 1.0, "kumo_resid_cover": 0.9839994633193697, "ag_cover": 1.0}
+    75s
+== B4
+  $ <project_root>/.venv/bin/python prepare.py
+    30s
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/stacker/stacker.py full <repo_root>/work/final/stack /Users/adi
+<project_root>/.venv/lib/python3.14/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names
+  warnings.warn(
+rank corrections {'count': 670790.0, 'mean': 0.6, 'std': 28.1, 'min': -557.1, '25%': -6.6, '50%': -1.1, '75%': 5.1, 'max': 1273.5}
+    44s
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/apply_stacker.py <repo_root>/work/final/post_f/rank_post.p
+stacker moved 0.919 of rows; mean shift +0.22 s
+    1s
+== B4b
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/apply_trajectory.py <repo_root>/work/final/post_f/rank_pos
+trajectory patch on 0.567 of rows (380,317); mean shift -0.26 s, RMS 24.8 s
+    0s
+== B5
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/final_rules.py <repo_root>/work/final/post_f/system_pred.p
+{
+ "hedge_rows": 33,
+ "tail_rows": 98,
+ "tail_priors": {
+  "14.4-20k": {
+   "0": 0.7133333333333334,
+   "1": 0.8944444444444445
+  },
+  "20-25k": {
+   "0": 0.7769230769230769,
+   "1": 0.8999999999999999
+  }
+ },
+ "arrival_rule_rows": 31,
+ "level_checks_FebJun": {
+  "EDDF-6": {
+   "d_ref": 1.8,
+   "d_2025": 0.9,
+   "sd": 0.8,
+   "ok": true
+  },
+  "EDDM-6": {
+   "d_ref": 0.2,
+   "d_2025": -1.3,
+   "sd": 1.3,
+   "ok": true
+  },
+  "EGLL-2": {
+   "d_ref": 0.1,
+   "d_2025": -1.0,
+   "sd": 1.0,
+   "ok": true
+  },
+  "EGLL-6": {
+   "d_ref": -0.1,
+   "d_2025": -1.3,
+   "sd": 1.1,
+   "ok": true
+  },
+  "EHAM-2": {
+   "d_ref": 5.3,
+   "d_2025": 5.4,
+   "sd": 1.5,
+   "ok": true
+  },
+  "EHAM-6": {
+   "d_ref": 1.2,
+   "d_2025": 2.1,
+   "sd": 5.1,
+   "ok": true
+  },
+  "LEBL-2": {
+   "d_ref": 4.8,
+   "d_2025": 2.2,
+   "sd": 2.3,
+   "ok": true
+  },
+  "LEBL-6": {
+   "d_ref": 7.2,
+   "d_2025": 8.8,
+   "sd": 1.6,
+   "ok": true
+  },
+  "LEMD-2": {
+   "d_ref": 11.6,
+   "d_2025": 17.3,
+   "sd": 6.9,
+   "ok": true
+  },
+  "LEMD-6": {
+   "d_ref": 4.9,
+   "d_2025": 2.9,
+   "sd": 3.0,
+   "ok": true
+  },
+  "LFPG-6": {
+   "d_ref": 40.7,
+   "d_2025": 15.5,
+   "sd": 16.6,
+   "ok": false
+  },
+  "LIRF-2": {
+   "d_ref": 23.7,
+   "d_2025": 18.5,
+   "sd": 4.7,
+   "ok": true
+  },
+  "LIRF-6": {
+   "d_ref": 25.8,
+   "d_2025": 32.5,
+   "sd": 12.5,
+   "ok": false
+  },
+  "LSZH-6": {
+   "d_ref": 11.0,
+   "d_2025": 6.3,
+   "sd": 2.6,
+   "ok": true
+  },
+  "LTFM-6": {
+   "d_ref": 19.8,
+   "d_2025": 15.2,
+   "sd": 10.3,
+   "ok": true
+  }
+ },
+ "level_cells": [
+  "EDDM-6",
+  "EDDM-7",
+  "EGLL-1",
+  "EGLL-2",
+  "EGLL-6",
+  "EGLL-7",
+  "EHAM-2",
+  "EHAM-6",
+  "EHAM-7",
+  "LEBL-1",
+  "LEBL-2",
+  "LEBL-6",
+  "LEBL-7",
+  "LIRF-2",
+  "LSZH-6",
+  "LSZH-7",
+  "LTFM-6"
+ ],
+ "level_shifts": {
+  "EDDM-6": 2.2,
+  "EDDM-7": 1.5,
+  "EGLL-1": 2.1,
+  "EGLL-2": 2.9,
+  "EGLL-6": 11.8,
+  "EGLL-7": 6.9,
+  "EHAM-2": 1.5,
+  "EHAM-6": -2.6,
+  "EHAM-7": 1.3,
+  "LEBL-1": -9.7,
+  "LEBL-2": 4.9,
+  "LEBL-6": -14.3,
+  "LEBL-7": -20.0,
+  "LIRF-2": 9.3,
+  "LSZH-6": 4.5,
+  "LSZH-7": 7.2,
+  "LTFM-6": 2.9
+ },
+ "caps_rows": 14,
+ "rows": 670790
+}
+    2s
+== B6
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/apply_daily.py <repo_root>/work/final/submission/rules_out
+    182s
+== B7
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/validation/rules_oof.py <repo_root>/work <desktop>/
+Jan+Jul: traj-patched 290.595 -> with rules 284.748
+Feb+Jun: traj-patched 263.014 -> with rules 263.811
+all: traj-patched 229.252 -> with rules 225.862
+hedge rows 77 tail rows 257 arrival rows 69
+    2s
+== B9
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/meta_corrector.py <repo_root>/work/final/submission/daily.
+fitted on 2,079,877 2025 departures (12 month files)
+long-row model fitted on 4,899 2025 departures
+2025 month-out RMSE change: Jan+Jul -1.736, Feb+Jun -2.828, all -1.795
+trajectory candidate on 0.593 of ranking rows
+ADS-B sequence summaries on 0.647 of ranking rows
+long-row correction on 3,105 rows; RMS 298 s
+meta-corrector on 667,573 rows; RMS change 33.7 s, mean -0.26 s; by airport {'EDDF': 25.1, 'EDDM': 29.6, 'EGLL': 32.6, 'EHAM': 49.2, 'LEBL': 23.2, 'LEMD': 23.8, 'LFPG': 42.6, 'LIRF': 39.9, 'LSZH': 23.5, 'LTFM': 30.7}
+    179s
+== B9b
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/rome_resolve.py <repo_root>/work/final/submission/meta.par
+{
+ "rome_long_rows": 6865,
+ "rows_changed": 6651,
+ "rms_change_all": 9.31,
+ "rms_change_moved": 92.0,
+ "mean_change_moved": 15.6,
+ "max_change": 3324.0
+}
+    10s
+== B10
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/evidence_rules.py <repo_root>/work/final/submission/resolv
+{
+ "2025 month-out orphan window": {
+  "Jan+Jul": -0.306,
+  "Feb+Jun": -0.485,
+  "all": -0.273,
+  "months better": 12
+ },
+ "2025 month-out stand-departure blend": {
+  "Jan+Jul": -0.021,
+  "Feb+Jun": -0.021,
+  "all": -0.023,
+  "months better": 11
+ },
+ "2025 month-out both": {
+  "Jan+Jul": -0.327,
+  "Feb+Jun": -0.507,
+  "all": -0.297,
+  "months better": 12
+ },
+ "2025 orphan rows moved": 58,
+ "offsets": {
+  "EDDF": 69.3,
+  "EDDM": 55.5,
+  "EGLL": 211.1,
+  "EHAM": -0.5,
+  "LEBL": 44.9,
+  "LEMD": 116.6,
+  "LFPG": 262.3,
+  "LIRF": 467.2,
+  "LSZH": 38.3
+ },
+ "weights": {
+  "band0_other": 0.219,
+  "band0_lowunc": 0.287,
+  "band1_other": 0.054,
+  "band1_lowunc": 0.235,
+  "band2_other": 0.0,
+  "band2_lowunc": 0.086,
+  "band3_other": 0.0,
+  "band3_lowunc": 0.0
+ },
+ "orphan_rows_moved": 18,
+ "blend_rows": 202757,
+ "rows_changed": 168188,
+ "rms_change": 13.09,
+ "max_change": 4949.0
+}
+    3s
+== B11
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/mvt_grid_rule.py <repo_root>/work/final/submission/evidenc
+{
+ "offset_s": 242.0,
+ "offset_rows_2025": 97,
+ "flagged_in_file": 39,
+ "rows_raised": 34,
+ "rows_changed": 34,
+ "mean_raise_s": 2015.0,
+ "max_raise_s": 3202.0,
+ "rms_change_s": 15.416
+}
+    1s
+== B12
+  $ <project_root>/.venv/bin/python <repo_root>/code/final_2026_10_10/post/level_final.py <repo_root>/work/final/submission/grid_out.
+{
+ "cells": {
+  "EDDM-6": {
+   "n": 14372,
+   "bias_s": 0.3,
+   "sd_gap": 1.34,
+   "d_ref": 0.2,
+   "applied": false
+  },
+  "EGLL-1": {
+   "n": 19283,
+   "bias_s": 5.7,
+   "sd_gap": 0.56,
+   "d_ref": -0.8,
+   "applied": true
+  },
+  "EGLL-2": {
+   "n": 17719,
+   "bias_s": 3.9,
+   "sd_gap": 1.02,
+   "d_ref": 0.1,
+   "applied": true
+  },
+  "EGLL-6": {
+   "n": 19662,
+   "bias_s": 15.7,
+   "sd_gap": 1.13,
+   "d_ref": -0.1,
+   "applied": true
+  },
+  "EGLL-7": {
+   "n": 20557,
+   "bias_s": 20.1,
+   "sd_gap": 0.74,
+   "d_ref": -0.3,
+   "applied": true
+  },
+  "LEBL-7": {
+   "n": 17879,
+   "bias_s": 1.0,
+   "sd_gap": 1.34,
+   "d_ref": 7.2,
+   "applied": false
+  }
+ },
+ "rows_changed": 77219,
+ "rms_change_s": 4.606
+}
+    1s
+rows 670790  identical 100.0000%  RMS diff 0.000 s  max |diff| 0 s
+sha256 output    d04da807b073fb74
+sha256 reference d04da807b073fb74
+done in 14.6 min

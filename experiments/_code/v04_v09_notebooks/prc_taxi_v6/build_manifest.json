@@ -1,0 +1,8 @@
+{
+  "notebook": "PRC_2026_Taxi_Out_Submission_v6.ipynb",
+  "sha256": "5270ce2dc515c0f5d28479298123f38250c959f19bc42e8b87b582ce7d455260",
+  "parent_notebook": "<project_root>/prc_taxi_v6/PRC_2026_Taxi_Out_Submission_v5_executed.ipynb",
+  "parent_public_rmse": 297.5078,
+  "submission_filename": "peaceful-bridge_v6.parquet",
+  "validated_change": "50/50 global and airport-specific residual ensemble"
+}

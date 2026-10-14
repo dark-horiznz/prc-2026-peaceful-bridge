@@ -1,0 +1,1 @@
+sorcererbi/prc-2026-kumo3-rb has status "KernelWorkerStatus.COMPLETE"

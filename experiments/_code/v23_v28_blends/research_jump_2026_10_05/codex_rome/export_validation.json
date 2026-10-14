@@ -1,0 +1,24 @@
+[
+  {
+    "file": "rome_validated_new_features.parquet",
+    "model": "fallback_nm_gated_sse",
+    "rows": 187603,
+    "train_rows": 160704,
+    "rank_rows": 26899,
+    "oof_max_probability_difference": 0.0,
+    "sse_from_export": 30566093138.065254,
+    "no_departure_labels": true,
+    "all_checks_passed": true
+  },
+  {
+    "file": "rome_stand_new_features.parquet",
+    "model": "fallback_stand_only_sse",
+    "rows": 187603,
+    "train_rows": 160704,
+    "rank_rows": 26899,
+    "oof_max_probability_difference": 0.0,
+    "sse_from_export": 30734351402.0204,
+    "no_departure_labels": true,
+    "all_checks_passed": true
+  }
+]

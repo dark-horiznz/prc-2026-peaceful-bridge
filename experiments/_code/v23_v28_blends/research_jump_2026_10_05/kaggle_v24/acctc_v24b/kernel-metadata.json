@@ -1,0 +1,20 @@
+{
+ "id": "kaggle-account-c/prc-2026-taxi-out-v24b",
+ "title": "prc-2026-taxi-out-v24b",
+ "code_file": "prc-2026-taxi-out-v24b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "kaggle-account-c/prc-2026-datasets",
+  "kaggle-account-c/prc-metar-2025-2026",
+  "kaggle-account-c/prc-adsb-features-v2",
+  "kaggle-account-c/prc-opdi-features",
+  "kaggle-account-c/prc-context-features"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

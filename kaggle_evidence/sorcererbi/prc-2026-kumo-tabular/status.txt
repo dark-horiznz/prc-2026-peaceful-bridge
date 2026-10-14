@@ -1,0 +1,1 @@
+sorcererbi/prc-2026-kumo-tabular has status "KernelWorkerStatus.COMPLETE"

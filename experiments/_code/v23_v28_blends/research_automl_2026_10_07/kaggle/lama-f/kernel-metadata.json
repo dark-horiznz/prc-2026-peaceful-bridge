@@ -1,0 +1,19 @@
+{
+ "id": "kaggle-account-b/prc-2026-automl-lama-f",
+ "title": "prc-2026-automl-lama-f",
+ "code_file": "prc-2026-automl-lama-f.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [
+  "kaggle-account-b/prc-2026-datasets",
+  "kaggle-account-b/prc-metar-2025-2026",
+  "kaggle-account-b/prc-adsb-features-v2",
+  "kaggle-account-b/prc-opdi-features",
+  "kaggle-account-b/prc-context-features"
+ ],
+ "competition_sources": [],
+ "kernel_sources": []
+}

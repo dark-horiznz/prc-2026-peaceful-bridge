@@ -1,0 +1,12 @@
+{
+  "train_rows": 2085047,
+  "rank_rows": 344841,
+  "matched_unique_ids": true,
+  "all_feature_values_finite": true,
+  "sample_neighborhoods_same_airport_no_self_unique_within_60min": true,
+  "departure_block_and_taxi_not_in_tensors": true,
+  "target_poisoning_does_not_change_any_batch_input": true,
+  "set_permutation_max_error": 9.313225746154785e-09,
+  "E_alignment_and_labels_match": true,
+  "audit_peak_rss_gb": 1.761722368
+}

@@ -1,0 +1,10 @@
+{
+  "departure_rows": 2429888,
+  "arrival_rows": 2427443,
+  "unique_ids": true,
+  "training_rows": 2085047,
+  "rank_rows": 344841,
+  "timestamp_units": "explicit nanosecond conversion; seconds UTC",
+  "departure_labels_read_by_features": false,
+  "departure_blocks_read_by_features": false
+}

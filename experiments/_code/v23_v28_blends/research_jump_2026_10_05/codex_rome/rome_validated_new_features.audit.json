@@ -1,0 +1,33 @@
+{
+  "model": "fallback_nm_gated_sse",
+  "prefix": "compact",
+  "rows": 187603,
+  "train_rows": 160704,
+  "rank_rows": 26899,
+  "eligible_oof_rows": 160690,
+  "excluded_label_rows_also_given_oof_p": 14,
+  "gain_pct": 2.655073203747571,
+  "fold_wins": 5,
+  "features": [
+    "nm_gate_fallback_stand_arr_found",
+    "nm_gate_fallback_stand_arr_arr_copy",
+    "nm_gate_fallback_stand_arr_arr_block_sched",
+    "nm_gate_fallback_stand_arr_arr_taxi",
+    "nm_gate_fallback_stand_arr_arr_delay",
+    "nm_gate_fallback_stand_arr_arr_invalid",
+    "nm_gate_fallback_stand_arr_arr_nm_missing",
+    "nm_gate_fallback_stand_arr_arr_arvt_block",
+    "nm_gate_fallback_stand_arr_arr_block_second",
+    "nm_gate_fallback_stand_arr_match_abs_sec",
+    "nm_gate_fallback_stand_arr_block_to_sched",
+    "nm_gate_fallback_stand_arr_block_to_take",
+    "nm_gate_fallback_stand_arr_same_stand",
+    "nm_gate_fallback_stand_arr_same_aircraft_type",
+    "nm_gate_fallback_stand_arr_same_airline",
+    "nm_gate_fallback_stand_arr_sched_before_inblock",
+    "nm_gate_fallback_stand_arr_copy_x_negative_turn",
+    "nm_gate_fallback_stand_arr_copy_x_arr_delay"
+  ],
+  "includes_fixed_half_blend": true,
+  "2026_departure_labels_used": false
+}

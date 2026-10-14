@@ -1,0 +1,14 @@
+{
+ "id": "kaggle-account-b/prc-adsb-refetch-2025",
+ "title": "prc-adsb-refetch-2025",
+ "code_file": "prc-adsb-refetch-2025.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": []
+}

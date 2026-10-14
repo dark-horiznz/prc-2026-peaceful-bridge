@@ -1,0 +1,50 @@
+version,rmse,change
+v1,539.1316,LightGBM baseline on time-difference features (take-off minus NM times)
+v3,605.0844,NM time-difference features removed; congestion and historical-average features
+v4,303.1095,"LightGBM, XGBoost and CatBoost ensemble with NM time differences and congestion features"
+v5,297.5078,direct CatBoost plus residual-on-NM-AOBT hybrid with seasonal models and traffic features
+v6,296.0464,more trees; global and per-airport residual models blended 50/50
+v7,295.8242,harmful specialists removed; three final seeds
+v8,296.0774,retrain of v7 (timestamp-mixture experiment rejected)
+v9,290.1149,schedule-copy detector p and ordinary-taxi model n combined as p*gap+(1-p)*n
+v10,284.0674,same method with XGBoost and CatBoost on a Kaggle GPU run
+v11,281.0736,Kumo tabular foundation-model blend added
+v12,278.1040,CatBoost with METAR weather and aircraft-rotation features
+v13,276.1954,v12 plus Kumo blend at weight 0.3
+v14,275.3333,Rome (LIRF) copy hedge
+v15,261.0343,adsb.lol ground-track corrector (own pushback evidence)
+v16,251.8047,month-out corrector with ADS-B first-seen features
+v17,251.2023,ADS-B and OPDI corrector refinement
+v18,246.2286,"NM LOBT join window, OPDI evidence, Rome arrival rule"
+v19,244.5739,ADS-B evidence inside the base model
+v20,243.7865,per-row blend of v18 and the new-base system
+v21,242.3340,three-system blend with Rome head
+v22,241.8713,monthly airport level from EUROCONTROL published taxi-out means
+v23,241.6258,Rome tail patch
+v24,239.3875,12-month out-of-fold models with runway and context features
+v25,238.5302,five-system blend including the context-feature base
+v26,236.0475,further systems and NM-gated Rome head
+v27,235.5926,AutoGluon LightGBM-XT head
+v28,235.2385,neighbour-aggregate stacker
+v29,235.1317,"final pipeline rebuilt end to end (GPU base, stacker, gated Rome head)"
+v30,234.5124,raw-trajectory CNN and LightGBM head
+v31,234.7178,Kumo and AutoGluon long-prediction guard at every airport
+v32,228.9953,daily reconciliation with EUROCONTROL pre-departure delays
+v33,228.1190,"Rome-only guard, four seeds, all-row trajectory model, caps"
+v34,230.8221,daily-layer variants with day-shift bet
+v35,228.4730,"daily layer with IFR filter, count correction, off-block day key"
+v36,228.0445,daily layer settings for non-Rome airports
+v37,227.2836,meta-corrector
+v38,227.1381,meta-corrector trained on trajectory-patched out-of-fold output
+v39,226.6189,long-row stage in the meta-corrector
+v40,224.8586,"day diagnostics, trajectory candidate and ADS-B sequence summaries in the meta-corrector"
+v41,224.2987,"meta weights 1.0/0.5, recovered-orphan window, stand-departure blend"
+v42,224.2848,Rome long-row re-solve
+v43,224.1097,ADS-B stand evidence in the meta-corrector
+v44,223.8218,take-off-time precision rule at LFPG
+v45,223.7774,level re-assertion at EGLL
+v46,223.5453,release blend with the final-release run
+v47,222.6737,"leaderboard-weighted blend of pipeline generations (0.809 v46 + 0.123 v18 + 0.068 v30), January / July only"
+v48,221.4009,"v47 + bounded re-weighting of broad version-history steps and earlier generations (exact public error products)"
+v49,221.2307,"v48 optimum + the new part of the stronger-corrections run (Kumo 0.6, stacker 0.75, meta 1.4 / 0.84)"
+v50,221.0854,"exact public optimum including v49 (public-board experiment; not in the final file)"

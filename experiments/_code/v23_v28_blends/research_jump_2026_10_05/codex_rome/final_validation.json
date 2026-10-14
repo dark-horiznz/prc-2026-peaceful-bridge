@@ -1,0 +1,30 @@
+{
+  "scoring_rows": 160690,
+  "delayed_rows": 98082,
+  "baseline_reproduction_max_p_error": 6.217248937900877e-15,
+  "qualified_models": [
+    {
+      "model": "fallback_nm_gated_sse",
+      "run": "compact",
+      "gain_pct": 2.655073203747571,
+      "fold_wins": 5
+    },
+    {
+      "model": "fallback_stand_only_sse",
+      "run": "compact",
+      "gain_pct": 2.119215110480799,
+      "fold_wins": 6
+    },
+    {
+      "model": "fallback_nm_gated_blend_sse",
+      "run": "blend",
+      "gain_pct": 2.079328972687078,
+      "fold_wins": 6
+    }
+  ],
+  "best_model": "fallback_nm_gated_sse",
+  "best_gain_pct": 2.655073203747571,
+  "tested_feature_sets": 50,
+  "all_output_under_cwd": true,
+  "network_used": false
+}
