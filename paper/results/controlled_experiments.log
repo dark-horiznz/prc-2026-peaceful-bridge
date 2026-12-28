@@ -1,0 +1,12 @@
+direct_all                   rmse   298.77  mae  121.40  (407s)
+ordinary_branch              rmse   407.11  mae  120.86  (398s)
+mix_hard                     rmse   302.86  mae  116.59  (381s)
+mix_soft                     rmse   282.75  mae  117.71  (381s)
+mix_sse                      rmse   269.68  mae  119.91  (303s)
+cum_A_flight                 rmse   393.08  mae  177.11  (201s)
+cum_B_nm                     rmse   361.76  mae  153.40  (213s)
+cum_C_traffic                rmse   312.77  mae  145.64  (303s)
+cum_D_weather                rmse   312.50  mae  144.88  (332s)
+cum_E_adsb                   rmse   301.72  mae  122.84  (321s)
+cum_F_opdi                   rmse   300.10  mae  122.10  (337s)
+done
