@@ -1,6 +1,6 @@
 # Kaggle evidence
 
-Notebook source (`*.ipynb`), `kernel-metadata.json` and run status of every Kaggle job used by the pipeline, pulled read-only from the three accounts that ran them. Their outputs are the files in `../weights/predictions/` and the model files in `../weights/models/`. Status is the Kaggle worker status at the time of the pull.
+Notebook source (`*.ipynb`), `kernel-metadata.json` and run status of every Kaggle job used by the pipeline, pulled read-only from the three accounts that ran them. Their outputs are the files in `../weights/predictions/` and the model files in `../weights/models/`. Status is the Kaggle worker status at the time of the pull. `kaggle-account-b` and `kaggle-account-c` are placeholders for the second and third account; to rerun a job, replace them with your own Kaggle username.
 
 | account | notebook | device | status | purpose | input datasets |
 |---|---|---|---|---|---|
